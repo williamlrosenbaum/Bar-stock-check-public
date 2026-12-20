@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in · Bar Stock Check</title>
+<link rel="stylesheet" href="login.css">
+</head>
+<body>
+<main class="login">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">BS</span><div><strong>Bar Stock Check</strong><span>AI inventory assistant for bar managers</span></div></div>
+  <section class="card" aria-labelledby="signin-title">
+    <h1 id="signin-title">Sign in</h1>
+    <form id="login-form" novalidate>
+      <label for="username">Username</label>
+      <input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <p id="login-error" class="error" role="alert" hidden></p>
+      <button class="primary" type="submit" id="login-submit">Sign in</button>
+    </form>
+    <div id="demo-box" class="demo" hidden>
+      <p><strong>Just looking?</strong> Explore the app with a sample bar. Each visit gets its own fresh copy, so feel free to change anything.</p>
+      <button class="secondary" type="button" id="demo-button">Try the demo</button>
+    </div>
+  </section>
+  <p class="credit">Built by <a href="https://williamlrosenbaum.com">William Rosenbaum</a></p>
+</main>
+<script src="login.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+:root{--side-bg:#141a1f;--canvas:#f4f6f8;--paper:#fff;--ink:#16202a;--muted:#5f6d78;--line:#e1e6eb;--teal:#0f7c74;--teal-soft:#e3f2ef;--urgent:#c0392b;--urgent-soft:#fdecea}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px;background:var(--side-bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+.login{width:100%;max-width:400px}
+.brand{display:flex;align-items:center;gap:12px;margin:0 0 20px;color:#fff}
+.brand-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--teal);color:#fff;font-weight:900;font-size:.85rem;letter-spacing:.04em}
+.brand strong{display:block;font-size:1.1rem}
+.brand div span{display:block;color:#9aa7b0;font-size:.82rem}
+.card{padding:26px 24px;border-radius:14px;background:var(--paper);box-shadow:0 20px 50px #0006}
+h1{margin:0 0 18px;font-size:1.35rem;letter-spacing:-.01em}
+form{display:flex;flex-direction:column;gap:6px}
+label{font-size:.86rem;font-weight:700;margin-top:6px}
+input{width:100%;padding:12px;border:1px solid #b9c7cd;border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:16px}
+input:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+button{width:100%;min-height:46px;padding:12px 14px;border:0;border-radius:8px;cursor:pointer;font-family:inherit;font-size:1rem;font-weight:700;line-height:1.2;-webkit-appearance:none;appearance:none}
+.primary{margin-top:16px;background:var(--teal);color:#fff}
+.secondary{background:var(--teal-soft);color:var(--teal)}
+button:disabled{opacity:.6;cursor:default}
+.error{margin:10px 0 0;padding:10px 12px;border-radius:8px;background:var(--urgent-soft);color:#8b271e;font-size:.9rem}
+.demo{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.demo p{margin:0 0 12px;color:var(--muted);font-size:.9rem}
+.demo strong{color:var(--ink)}
+.credit{margin:18px 0 0;text-align:center;color:#9aa7b0;font-size:.88rem}
+.credit a{color:#6fd3c7;font-weight:700;text-decoration:none}
+.credit a:hover{text-decoration:underline}

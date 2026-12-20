@@ -1,0 +1,18 @@
+# Secrets: the API key and session secret live in .env, never in Git
+.env
+.env.*
+!.env.example
+
+# The SQLite database and its WAL/SHM files hold real inventory data
+data/
+*.db
+*.db-shm
+*.db-wal
+
+node_modules/
+.codex/
+.vscode/
+*.log
+~$*
+Thumbs.db
+.DS_Store

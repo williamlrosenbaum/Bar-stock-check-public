@@ -1,0 +1,32 @@
+# Bar Stock Check on a home server, published through a Cloudflare Tunnel.
+# Setup steps are in README.md under "Run with Docker".
+services:
+  bar-stock:
+    build: .
+    image: bar-stock-check:latest
+    container_name: bar-stock-check
+    init: true                      # passes docker stop's SIGTERM to Node so the databases close cleanly
+    restart: unless-stopped
+    env_file: .env                  # secrets and settings; never commit it
+    environment:
+      BAR_INVENTORY_HOST: 0.0.0.0   # inside the container only; the port below is still loopback on the server
+      BAR_INVENTORY_PORT: 4173
+      BAR_INVENTORY_DB: /app/data/inventory.db
+      BAR_INVENTORY_JOURNAL: WAL    # fine: ./data is on the server's own disk
+      TZ: ${TZ:-America/Chicago}    # daily chat caps reset at midnight in this time zone
+    ports:
+      - "127.0.0.1:4173:4173"       # reachable from this server only; cloudflared forwards the public hostname here
+    volumes:
+      - ./data:/app/data            # inventory.db, auth.db, demo-visits/ and their -wal/-shm files
+
+  # Optional: run the tunnel in Docker too, instead of cloudflared installed on the server.
+  # Create the tunnel in the Cloudflare dashboard, set its public hostname to http://bar-stock:4173,
+  # and put its token in .env as CLOUDFLARE_TUNNEL_TOKEN. Then uncomment:
+  # cloudflared:
+  #   image: cloudflare/cloudflared:latest
+  #   restart: unless-stopped
+  #   command: tunnel --no-autoupdate run
+  #   environment:
+  #     TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN}
+  #   depends_on:
+  #     - bar-stock

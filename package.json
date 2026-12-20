@@ -1,0 +1,14 @@
+{
+  "name": "bar-stock-check-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bar Stock Check inventory website with a Claude chat agent and a local SQLite database.",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "test": "node --test test-restock-engine.mjs test-server.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.6.0"
+  }
+}
