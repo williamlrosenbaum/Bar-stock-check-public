@@ -82,8 +82,8 @@ The app runs in a container on a home server and is published at `https://bar.wi
 1. On the server (Ubuntu with Docker Engine and the compose plugin), clone the repository:
 
     ```bash
-    git clone https://github.com/williamlrosenbaum/bar-stock-check-online.git
-    cd bar-stock-check-online
+    git clone https://github.com/williamlrosenbaum/Bar-stock-check-public.git
+    cd Bar-stock-check-public
     mkdir -p data && sudo chown 1000:1000 data   # the container runs as the non-root node user (uid 1000)
     ```
 
@@ -126,7 +126,7 @@ docker compose logs -f bar-stock                             # watch the logs
 For a nightly backup, add to the server's crontab (`crontab -e`), with your folder:
 
 ```cron
-15 4 * * * cd /home/will/bar-stock-check-online && docker compose exec -T bar-stock node backup.mjs
+15 4 * * * cd /home/will/Bar-stock-check-public && docker compose exec -T bar-stock node backup.mjs
 ```
 
 All databases live in `./data` on the server (mounted at `/app/data`): `inventory.db`, `auth.db` and the `demo-visits/` folder. Secrets come only from `.env`; the image never contains `.env`, `data/` or `node_modules` from your machine.
